@@ -1,0 +1,9 @@
+_site/
+.quarto/
+*.log
+.DS_Store
+Thumbs.db
+**/*.quarto_ipynb
+
+.vscode/
+.idea/

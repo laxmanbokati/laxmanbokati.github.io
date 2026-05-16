@@ -1,0 +1,319 @@
+---
+title: "Publications"
+---
+
+Full list also available on [Google Scholar](https://scholar.google.com/citations?user=-Hiu_xIAAAAJ&amp;hl=en).
+
+## Selected journal articles
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/sci-rep.jpg" alt="" loading="lazy">
+[**Temporal adjustment approach for high-resolution continental-scale modeling of soil organic carbon**](https://doi.org/10.1038/s41598-025-89503-1)<br>
+**Bokati L.**, Somenahally A.C., Kumar S., Perepi R., Sarkar R., Talchabhadel R., Robatjazi J.<br>
+[*Scientific Reports*, 2025, Vol. 15, Art. 6483.]{.pub-venue}<br>
+A proximity-based, distance-matrix temporal adjustment framework that harmonizes legacy SOC observations to a single reference year, used with CatBoost to produce continental-scale baseline SOC maps for CONUS.
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/eur-j-soil-sci.jpg" alt="" loading="lazy">
+[**Soil Carbon Modeling at Crossroads: Building Reliable Methods for Policy and Practice**](https://doi.org/10.1111/ejss.70295)<br>
+**Bokati L.**, Kumar S., Somenahally A.C.<br>
+[*European Journal of Soil Science*, 2026, Vol. 77, No. 2, Art. e70295.]{.pub-venue}<br>
+Methodological synthesis identifying depth autocorrelation, circular density logic, and validation gaps as recurring biases in ML soil-carbon maps, with reproducible diagnostics for policy- and practice-relevant deployment.
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/geoderma.jpg" alt="" loading="lazy">
+[**Estimating soil organic carbon deficits at the continental scale using legacy-data-driven dynamic baseline and attainable projections**](https://doi.org/10.1016/j.geoderma.2025.117515)<br>
+Somenahally A.C., **Bokati L.**, Kumar S.<br>
+[*Geoderma*, 2025, Vol. 462, Art. 117515.]{.pub-venue}<br>
+Defines an attainable upper bound on SOC under specific climate, land-use, and soil conditions and maps continental-scale carbon deficits across CONUS croplands, pasture, and forest.
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/sci-rep.jpg" alt="" loading="lazy">
+[**Understanding spatiotemporal variation of heatwave projections across US cities**](https://www.nature.com/articles/s41598-025-95097-5)<br>
+Bhattarai S., **Bokati L.**, Sharma S., Talchabhadel R.<br>
+[*Scientific Reports*, 2025, Vol. 15, Art. 10643.]{.pub-venue}<br>
+Quantifies compound daytime and nighttime heatwave intensity, duration, and frequency across U.S. cities under future climate scenarios to support urban resilience planning.
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/app-soft-comp.jpg" alt="" loading="lazy">
+[**Ensemble Streamflow Forecasting With Diverse Loss Functions**](https://doi.org/10.1016/j.asoc.2026.115276)<br>
+Dahal K., Gupta A., **Bokati L.**, Kumar S.<br>
+[*Applied Soft Computing*, 2026, Vol. 198, Art. 115276.]{.pub-venue}<br>
+Ensemble deep-learning streamflow forecasting that combines multiple models trained with diverse loss functions to capture low, mid, and high flows in arid and semi-arid watersheds.
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/j-env-manag.jpg" alt="" loading="lazy">
+[**Mapping Soil pH Baselines, Trends, and Time-to-Critical Crop Risk across CONUS Using Harmonized Legacy Datasets: A Large-Scale Assessment**](https://doi.org/10.1016/j.jenvman.2026.129508)<br>
+Thai S., Somenahally A., Robatjazi J., **Bokati L.**, Talchabhadel R., Kumar S.<br>
+[*Journal of Environmental Management*, 2026, Vol. 404, Art. 129508.]{.pub-venue}<br>
+Continental-scale mapping of baseline soil pH, recent trends, and time-to-critical-crop-risk across CONUS using harmonized legacy datasets — supporting agricultural risk assessment under changing soil conditions.
+:::
+
+## Other journal articles
+
+::: {.publication}
+**A Peer-Conditioned Attainable Evapotranspiration Framework for Diagnosing Field-Scale Water-Use Efficiency**<br>
+**Bokati L.**, Shah N., Kumar S.<br>
+[Manuscript in preparation.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/jifs.jpg" alt="" loading="lazy">
+[**Why Daubechies wavelets are so successful**](https://journals.sagepub.com/doi/full/10.3233/JIFS-212021)<br>
+Ayala Cortez S., **Bokati L.**, Velasco A., Kreinovich V.<br>
+[*Journal of Intelligent and Fuzzy Systems*, 2022, Vol. 43, No. 6, pp. 6933–6938.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/soft-computing.jpg" alt="" loading="lazy">
+[**Why Linear Expressions in Discounting and in Empathy: A Symmetry-Based Explanation**](https://doi.org/10.1007/s00500-020-05153-7)<br>
+Leurcharusmee S., **Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[*Soft Computing*, 2021.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/jaciii.jpg" alt="" loading="lazy">
+[**A New (Simplified) Derivation of Nash's Bargaining Solution**](https://doi.org/10.20965/jaciii.2020.p0589)<br>
+Nguyen H.P., **Bokati L.**, Kreinovich V.<br>
+[*JACIII*, 2020, Vol. 24, No. 5, pp. 589–592.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/jaciii.jpg" alt="" loading="lazy">
+[**How to Combine (Dis)Utilities of Different Aspects into a Single (Dis)Utility Value, and How This Is Related to Geometric Images of Happiness**](https://www.fujipress.jp/jaciii/jc/jacii002400050599/)<br>
+**Bokati L.**, Nguyen H.P., Kosheleva O., Kreinovich V.<br>
+[*JACIII*, 2020, Vol. 24, No. 5, pp. 599–603.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/j-uncertain-sys.jpg" alt="" loading="lazy">
+[**Common Sense Addition Explained by Hurwicz Optimism-Pessimism Criterion**](https://jus.worldscientific.com/pdf/jusVol13No3paper03.pdf)<br>
+Aryal B., **Bokati L.**, Godinez K., Ibarra S., Liu H., Wang B., Kreinovich V.<br>
+[*Journal of Uncertain Systems*, 2019, Vol. 13, No. 3, pp. 172–175.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/j-uncertain-sys.jpg" alt="" loading="lazy">
+[**When Revolutions Succeed? 80/20 Rule and 7 Plus Minus 2 Law Explain the 3.5% Rule**](https://jus.worldscientific.com/pdf/jusVol13No3paper06.pdf)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[*Journal of Uncertain Systems*, 2019, Vol. 13, No. 3, pp. 186–188.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/j-uncertain-sys.jpg" alt="" loading="lazy">
+[**Decision Theory Can Explain Why Buying and Selling Prices Are Different**](https://jus.worldscientific.com/pdf/jusVol13No3paper07.pdf)<br>
+**Bokati L.**, Kreinovich V.<br>
+[*Journal of Uncertain Systems*, 2019, Vol. 13, No. 3, pp. 189–192.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="journal-icon" src="assets/img/journals/thai-j-math.jpg" alt="" loading="lazy">
+[**Bhutan Landscape Anomaly: Possible Effect on Himalayan Economy**](https://thaijmath.com/index.php/thaijmath/article/view/858)<br>
+Nguyen T.N., **Bokati L.**, Velasco A., Kreinovich V.<br>
+[*Thai Journal of Mathematics*, 2019, Special Issue on Structural Change Modeling and Optimization in Econometrics, pp. 57–69.]{.pub-venue}
+:::
+
+## Conference papers
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/journals/conf-ieee-is22.jpg" alt="" loading="lazy">
+[**Why Exponential Almon Lag Works Well in Econometrics: An Invariance-Based Explanation**](https://ieeexplore.ieee.org/abstract/document/10019607)<br>
+**Bokati L.**, Kreinovich V.<br>
+[Proc. 11th IEEE International Conference on Intelligent Systems IS'22, Warsaw, Poland, Oct 12–14, 2022.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/journals/conf-ieee-is22.jpg" alt="" loading="lazy">
+[**Why Smaller-Size Objects Affect the Flow Much More than Larger Ones: A Geometric Explanation with Applications Ranging from Volcanoes and Tornadoes to Blood, Fish, and Building Preservation**](https://ieeexplore.ieee.org/abstract/document/10019617)<br>
+**Bokati L.**, Kreinovich V.<br>
+[Proc. 11th IEEE International Conference on Intelligent Systems IS'22, Warsaw, Poland, Oct 12–14, 2022.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/07-fuzzy-applications-2022.jpg" alt="" loading="lazy">
+[**How to elicit complex-valued fuzzy degrees**](https://link.springer.com/chapter/10.1007/978-3-031-16038-7_1)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[Proc. NAFIPS 2022, Halifax, Nova Scotia, Canada, May 31 – June 3, 2022.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/02-explainable-ai-fuzzy.jpg" alt="" loading="lazy">
+[**How Much For a Set: General Case of Decision Making Under Set-Valued Uncertainty**](https://link.springer.com/chapter/10.1007/978-3-030-82099-2_5)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[In: Rayz J., Raskin V., Dick S., Kreinovich V. (eds.), *Explainable AI and Other Applications of Fuzzy Techniques* (Proc. NAFIPS 2021), West Lafayette, IN, Jun 7–9, 2021. Springer, Cham, 2022, pp. 400–405.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/02-explainable-ai-fuzzy.jpg" alt="" loading="lazy">
+[**Why Fuzzy Techniques in Explainable AI? Which Fuzzy Techniques in Explainable AI?**](https://link.springer.com/chapter/10.1007/978-3-030-82099-2_7)<br>
+Cohen K., **Bokati L.**, Ceberio M., Kosheleva O., Kreinovich V.<br>
+[In: Rayz J., Raskin V., Dick S., Kreinovich V. (eds.), *Explainable AI and Other Applications of Fuzzy Techniques* (Proc. NAFIPS 2021). Springer, Cham, 2022, pp. 74–78.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/15-fuzzy-info-2020.jpg" alt="" loading="lazy">
+[**Scale-Invariance and Fuzzy Techniques Explain the Empirical Success of Inverse Distance Weighting and of Dual Inverse Distance Weighting in Geosciences**](https://link.springer.com/chapter/10.1007/978-3-030-81561-5_32)<br>
+**Bokati L.**, Velasco A., Kreinovich V.<br>
+[Proc. NAFIPS 2020, Redmond, WA, Aug 20–22, 2020.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/09-progress-decision-science.jpg" alt="" loading="lazy">
+[**It Is Important to Take All Available Information into Account When Making a Decision: Case of the Two Envelopes Problem**](https://link.springer.com/chapter/10.1007/978-3-030-66501-2_34)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[Proc. 4th International Conference on Intelligent Decision Science IDS'2020, Istanbul, Turkey, Aug 7–8, 2020.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/journals/conf-ismsi-2020.jpg" alt="" loading="lazy">
+[**Why Deep Learning Is More Efficient than Support Vector Machines, and How It Is Related to Sparsity Techniques in Signal Processing**](https://dl.acm.org/doi/10.1145/3396474.3396478)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V., Sosa A.<br>
+[Proc. 2020 ISMSI'2020, Thimphu, Bhutan, Apr 18–19, 2020.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/journals/conf-eusflat-2019.jpg" alt="" loading="lazy">
+[**Towards a More Efficient Representation of Functions in Quantum and Reversible Computing**](https://www.atlantis-press.com/proceedings/eusflat-19/125914780)<br>
+Galindo O., **Bokati L.**, Kreinovich V.<br>
+[Proc. EUSFLAT'2019 / IQSA Quantum Structures Workshop, Prague, Czech Republic, Sep 9–13, 2019.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/10-ppam-2019.jpg" alt="" loading="lazy">
+[**Softmax and McFadden's Discrete Choice under Interval (and Other) Uncertainty**](https://link.springer.com/chapter/10.1007/978-3-030-43222-5_32)<br>
+Kubica B.J., **Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[In: Wyrzykowski R. et al. (eds.), Proc. PPAM'2019, Bialystok, Poland, Sep 8–11, 2019. Springer, 2020, Vol. II, pp. 364–373.]{.pub-venue}
+:::
+
+## Books and book chapters
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/01-bokati-monograph.jpg" alt="" loading="lazy">
+[**Decision Making Under Uncertainty, with a Special Emphasis on Geosciences and Education**](https://link.springer.com/book/9783031260858)<br>
+**Bokati L.**, Kreinovich V.<br>
+[Studies in Systems, Decision and Control. Springer, Cham, 2023.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/03-ml-econometrics.jpg" alt="" loading="lazy">
+[**Why Shapley Value and Its Variants Are Useful in Machine Learning (and in Other Applications)**](https://link.springer.com/chapter/10.1007/978-3-031-43601-7_10)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V., Thach N.N.<br>
+[In: Kreinovich V., Sriboonchitta S., Yamaka W. (eds.), *Machine Learning for Econometrics and Related Topics*. Springer, Cham, 2024, pp. 169–174.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/03-ml-econometrics.jpg" alt="" loading="lazy">
+[**A Possible Common Mechanism Behind Skew Normal Distributions in Economics and Hydraulic Fracturing-Induced Seismicity**](https://link.springer.com/chapter/10.1007/978-3-031-43601-7_11)<br>
+**Bokati L.**, Velasco A., Kreinovich V., Autchariyapanitkul K.<br>
+[In: Kreinovich V., Sriboonchitta S., Yamaka W. (eds.), *Machine Learning for Econometrics and Related Topics*. Springer, Cham, 2024, pp. 175–179.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/13-optimal-transport-stats.jpg" alt="" loading="lazy">
+[**Why Quantiles Are a Good Description of Volatility in Economics: An Alternative Explanation**](https://link.springer.com/chapter/10.1007/978-3-031-35763-3_10)<br>
+**Bokati L.**, Velasco A., Kreinovich V., Autchariyapanitkul K.<br>
+[In: Thach N.N., Kreinovich V., Ha D.T., Trung N.D. (eds.), *Optimal Transport Statistics for Economics and Related Topics*. Springer, Cham, 2023, pp. 169–173.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/08-uncertainty-constraints-dm.jpg" alt="" loading="lazy">
+[**Why Rectified Power (RePU) Activation Functions Are Efficient in Deep Learning: A Theoretical Explanation**](https://link.springer.com/chapter/10.1007/978-3-031-36394-8_2)<br>
+**Bokati L.**, Kreinovich V., Baca J., Rovelli N.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *Uncertainty, Constraints, and Decision Making*. Springer, Cham, 2023, pp. 7–13.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/08-uncertainty-constraints-dm.jpg" alt="" loading="lazy">
+[**Why Rarity Score Is a Good Evaluation of a Non-Fungible Token**](https://link.springer.com/chapter/10.1007/978-3-031-36394-8_12)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *Uncertainty, Constraints, and Decision Making*. Springer, Cham, 2023, pp. 69–74.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/08-uncertainty-constraints-dm.jpg" alt="" loading="lazy">
+[**Why Time Seems to Pass Slowly for Unpleasant Experiences and Quickly for Pleasant Experiences: An Explanation Based on Decision Theory**](https://link.springer.com/chapter/10.1007/978-3-031-36394-8_42)<br>
+**Bokati L.**, Kreinovich V.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *Uncertainty, Constraints, and Decision Making*. Springer, Cham, 2023, pp. 257–261.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/04-deep-learning-biomedical.jpg" alt="" loading="lazy">
+[**Why Decreased Gaps Between Brain Cells Cause Severe Headaches: A Symmetry-Based Geometric Explanation**](https://link.springer.com/chapter/10.1007/978-3-031-29447-1_3)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V., Nguyen H.P.<br>
+[In: Nguyen H.P., Kreinovich V. (eds.), *Deep Learning and Other Soft Computing Techniques: Biomedical and Related Applications*. Springer, Cham, 2023, pp. 35–38.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/11-credible-asset-allocation.jpg" alt="" loading="lazy">
+[**Economics of Reciprocity and Temptation**](https://link.springer.com/chapter/10.1007/978-3-030-97273-8_3)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V., Thach N.N.<br>
+[In: Sriboonchitta S., Kreinovich V., Yamaka W. (eds.), *Credible Asset Allocation, Optimal Transport Methods, and Related Topics*. Springer, Cham, 2022, pp. 31–38.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/11-credible-asset-allocation.jpg" alt="" loading="lazy">
+[**Why Geometric Progression in Selecting the LASSO Parameter: A Theoretical Explanation**](https://link.springer.com/chapter/10.1007/978-3-030-97273-8_13)<br>
+Kubin W., Xie Y., **Bokati L.**, Kreinovich V., Autchariyapanitkul K.<br>
+[In: Sriboonchitta S., Kreinovich V., Yamaka W. (eds.), *Credible Asset Allocation, Optimal Transport Methods, and Related Topics*. Springer, Cham, 2022, pp. 195–202.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/06-brain-cognitive-robotics.jpg" alt="" loading="lazy">
+[**How to Make Sure That Robot's Behavior Is Human-Like**](https://www.taylorfrancis.com/chapters/edit/10.1201/9781003050315-4/make-sure-robot-behavior-human-like-vladik-kreinovich-olga-kosheleva-laxman-bokati)<br>
+Kreinovich V., Kosheleva O., **Bokati L.**<br>
+[In: Wei B. (ed.), *Brain and Cognitive Intelligence — Control in Robotics*. CRC Press, Boca Raton, FL, 2022, pp. 70–80.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/14-prediction-causality.jpg" alt="" loading="lazy">
+[**How to Explain the Anchoring Formula in Behavioral Economics**](https://doi.org/10.1007/978-3-030-77094-5_3)<br>
+**Bokati L.**, Kreinovich V., Le C.V.<br>
+[In: Thach N.N., Ha D.T., Trung N.D., Kreinovich V. (eds.), *Prediction and Causality in Econometrics and Related Topics*. Springer, Cham, 2022, pp. 28–34.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/14-prediction-causality.jpg" alt="" loading="lazy">
+[**How the Proportion of People Who Agree to Perform a Task Depends on the Stimulus**](https://doi.org/10.1007/978-3-030-77094-5_2)<br>
+**Bokati L.**, Kreinovich V., Ha D.T.<br>
+[In: Thach N.N. et al. (eds.), *Prediction and Causality in Econometrics and Related Topics*. Springer, Cham, 2022, pp. 22–27.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/12-uncertainty-empirical.jpg" alt="" loading="lazy">
+[**Absence of Remotely Triggered Large Earthquakes: A Geometric Explanation**](https://doi.org/10.1007/978-3-030-65324-8_6)<br>
+**Bokati L.**, Velasco A., Kreinovich V.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *How Uncertainty-Related Ideas Can Provide Theoretical Explanation for Empirical Dependencies*. Springer, Cham, 2021, pp. 37–41.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/12-uncertainty-empirical.jpg" alt="" loading="lazy">
+[**How Can We Explain Different Number Systems?**](https://link.springer.com/chapter/10.1007/978-3-030-65324-8_4)<br>
+**Bokati L.**, Kosheleva O., Kreinovich V.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *How Uncertainty-Related Ideas Can Provide Theoretical Explanation for Empirical Dependencies*. Springer, Cham, 2021, pp. 21–26.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/01-bokati-monograph.jpg" alt="" loading="lazy">
+[**Why Immediate Repetition Is Good for Short-Term Learning Results but Bad For Long-Term Learning: Explanation Based on Decision Theory**](https://link.springer.com/chapter/10.1007/978-3-031-26086-5_22)<br>
+**Bokati L.**, Urenda J., Kosheleva O., Kreinovich V.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *How Uncertainty-Related Ideas Can Provide Theoretical Explanation for Empirical Dependencies*. Springer, Cham, 2021, pp. 27–35.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/12-uncertainty-empirical.jpg" alt="" loading="lazy">
+[**Why Gamma Distribution of Seismic Inter-Event Times: A Theoretical Explanation**](https://doi.org/10.1007/978-3-030-65324-8_7)<br>
+**Bokati L.**, Velasco A., Kreinovich V.<br>
+[In: Ceberio M., Kreinovich V. (eds.), *How Uncertainty-Related Ideas Can Provide Theoretical Explanation for Empirical Dependencies*. Springer, Cham, 2021, pp. 43–50.]{.pub-venue}
+:::
+
+::: {.publication .with-cover}
+<img class="book-icon" src="assets/img/books/05-humanoid-robots-fuzzy.jpg" alt="" loading="lazy">
+[**We Need Fuzzy Techniques to Design Successful Human-Like Robots**](https://link.springer.com/chapter/10.1007/978-3-030-67163-1_4)<br>
+Kreinovich V., Kosheleva O., **Bokati L.**<br>
+[In: Kahraman C., Bolturk E. (eds.), *Toward Humanoid Robots: The Role of Fuzzy Sets*. Springer, Cham, 2021, pp. 121–131.]{.pub-venue}
+:::

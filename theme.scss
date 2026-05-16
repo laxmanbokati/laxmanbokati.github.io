@@ -1,0 +1,200 @@
+/*-- scss:defaults --*/
+
+// ─── Typography ────────────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-family-serif:      "Newsreader", Georgia, "Times New Roman", serif;
+$font-family-monospace:  "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+$headings-font-family:   "Newsreader", Georgia, serif;
+$headings-font-weight:   600;
+$headings-line-height:   1.2;
+$headings-letter-spacing: -0.01em;
+
+$font-size-base:         1rem;
+$line-height-base:       1.65;
+$h1-font-size:           2.2rem;
+$h2-font-size:           1.6rem;
+$h3-font-size:           1.25rem;
+$h4-font-size:           1.05rem;
+
+// ─── Palette — editorial academic ────────────────────────────────────────
+$bokati-cream:     #fbf9f4;   // body bg
+$bokati-paper:     #ffffff;   // cards, panels
+$bokati-ink:       #1c2228;   // primary text
+$bokati-ink-soft:  #4a5560;   // secondary text
+$bokati-ink-dim:   #7a8492;   // tertiary text
+$bokati-border:    #e6dfd0;   // soft warm border
+$bokati-border-strong: #c8bfa8;
+$bokati-primary:   #134e60;   // deep teal-navy
+$bokati-primary-d: #0a3543;
+$bokati-accent:    #c25d3b;   // warm rust
+$bokati-accent-d:  #9a4625;
+$bokati-tint:      #f3ecd9;   // light cream tint
+
+$body-bg:          $bokati-cream;
+$body-color:       $bokati-ink;
+$primary:          $bokati-primary;
+$secondary:        $bokati-accent;
+$light:            $bokati-tint;
+$border-color:     $bokati-border;
+
+$link-color:       $bokati-primary;
+$link-hover-color: $bokati-accent;
+$link-decoration:  none;
+$link-hover-decoration: underline;
+
+// ─── Navbar ─────────────────────────────────────────────────────────────
+$navbar-bg:        $bokati-cream;
+$navbar-fg:        $bokati-ink;
+$navbar-hl:        $bokati-accent;
+$navbar-padding-y: 0.9rem;
+$navbar-light-color:           rgba($bokati-ink, 0.78);
+$navbar-light-hover-color:     $bokati-accent;
+$navbar-light-active-color:    $bokati-ink;
+$navbar-light-brand-color:     $bokati-ink;
+
+// ─── Cards / panels ─────────────────────────────────────────────────────
+$card-bg:                      $bokati-paper;
+$card-border-color:            $bokati-border;
+$card-border-radius:           10px;
+
+// ─── Buttons ────────────────────────────────────────────────────────────
+$btn-border-radius:            6px;
+$btn-font-weight:              600;
+
+// ─── Code ───────────────────────────────────────────────────────────────
+$code-color:                   $bokati-primary-d;
+$code-bg:                      lighten($bokati-tint, 4%);
+
+
+/*-- scss:rules --*/
+
+// ─── Global feel ────────────────────────────────────────────────────────
+html { scroll-behavior: smooth; }
+body {
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Stronger hierarchy on headings: serif display, sans body
+h1, h2, h3, h4, h5, h6 {
+  font-family: $headings-font-family;
+  color: $bokati-ink;
+}
+h1 { letter-spacing: -0.02em; }
+h2 { letter-spacing: -0.015em; margin-top: 2.4rem; }
+h3 { letter-spacing: -0.01em;  margin-top: 1.8rem; font-weight: 600; }
+h4 { font-family: $font-family-sans-serif; text-transform: uppercase;
+     letter-spacing: 0.08em; font-size: 0.78rem; color: $bokati-ink-soft;
+     font-weight: 700; }
+
+// Quarto title block
+.quarto-title-block .title {
+  font-family: $headings-font-family;
+  font-size: 2.4rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.quarto-title-block .subtitle {
+  font-family: $headings-font-family;
+  font-weight: 400;
+  font-style: italic;
+  color: $bokati-ink-soft;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin-top: 0.5rem;
+}
+
+// Lead paragraph (first <p> after title block)
+.quarto-title-block + main > p:first-of-type,
+main > p.lead {
+  font-family: $headings-font-family;
+  font-weight: 400;
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: $bokati-ink-soft;
+  max-width: 56ch;
+}
+
+// Body links: subtle underline on hover
+a { transition: color .15s ease, background-color .15s ease; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px;
+          text-underline-offset: 3px; }
+
+// ─── Navbar ─────────────────────────────────────────────────────────────
+.navbar {
+  border-bottom: 1px solid $bokati-border;
+  backdrop-filter: saturate(120%) blur(8px);
+  -webkit-backdrop-filter: saturate(120%) blur(8px);
+}
+.navbar-brand {
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.navbar .nav-link {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+.navbar .nav-link:hover { color: $bokati-accent; }
+
+// ─── Footer ─────────────────────────────────────────────────────────────
+.nav-footer {
+  border-top: 1px solid $bokati-border;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  color: $bokati-ink-soft;
+  font-size: 0.9rem;
+}
+
+// ─── Inline code ────────────────────────────────────────────────────────
+code:not(pre code) {
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  font-size: 0.92em;
+  border: 1px solid $bokati-border;
+}
+
+// ─── Tables ─────────────────────────────────────────────────────────────
+table {
+  font-size: 0.95rem;
+}
+table thead th {
+  font-family: $font-family-sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  color: $bokati-ink-soft;
+  border-bottom: 2px solid $bokati-border-strong !important;
+  font-weight: 700;
+}
+
+// ─── Callouts ───────────────────────────────────────────────────────────
+.callout { border-radius: 8px; }
+
+// ─── About / hero (index page) ──────────────────────────────────────────
+.quarto-about-trestles .about-image-block .about-image {
+  border-radius: 50% !important;
+  box-shadow: 0 8px 24px rgba($bokati-ink, 0.08),
+              0 0 0 4px $bokati-paper,
+              0 0 0 5px $bokati-border;
+}
+.quarto-about-trestles .about-links a {
+  border: 1px solid $bokati-border;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all .15s ease;
+}
+.quarto-about-trestles .about-links a:hover {
+  background: $bokati-primary;
+  color: #fff;
+  border-color: $bokati-primary;
+  text-decoration: none;
+}

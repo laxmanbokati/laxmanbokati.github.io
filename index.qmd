@@ -1,0 +1,36 @@
+---
+title: "Laxman Bokati"
+pagetitle: "Laxman Bokati"
+about:
+  template: trestles
+  image: assets/img/profile.jpg
+  image-shape: round
+  image-width: 17em
+  links:
+    - icon: envelope
+      text: Email
+      href: mailto:laxman.bokati@asu.edu
+    - icon: mortarboard
+      text: Google Scholar
+      href: https://scholar.google.com/citations?user=-Hiu_xIAAAAJ&amp;hl=en
+    - icon: person-badge
+      text: ORCID
+      href: https://orcid.org/0009-0002-5835-3397
+    - icon: bookmark-star
+      text: Scopus
+      href: https://www.scopus.com/authid/detail.uri?authorId=57209686016
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/laxman-bokati
+    - icon: github
+      text: GitHub
+      href: https://github.com/laxmanbokati7
+---
+
+I am a **Postdoctoral Research Scholar at Arizona State University**, working on **AI/ML, remote sensing, and geospatial modeling for environmental systems** &mdash; soil, water, climate, carbon, and agriculture.
+
+My research turns large, heterogeneous environmental datasets into **decision-relevant tools**: continental-scale soil-carbon baselines and attainable benchmarks; field-scale water-use diagnostics for irrigated agriculture; operational, uncertainty-aware streamflow forecasts for arid watersheds; and projections of compound heat extremes for urban climate resilience. The current threads are described on the [**projects**](projects/index.qmd) page, but the underlying interest is portable: methods that pair satellite, soil, climate, and yield data with modern ML &mdash; gradient-boosted trees, LSTMs, transformers, and the reliability diagnostics that make their outputs trustworthy for policy and practice.
+
+My PhD in Computational Science (UTEP, 2022) is grounded in optimization, decision-making under uncertainty, and the mathematical foundations of machine learning.
+
+[**Projects**](projects/index.qmd) · [**Publications**](publications.qmd) · [**CV**](cv.qmd) · [**About**](about.qmd)

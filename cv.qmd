@@ -1,0 +1,116 @@
+---
+title: "Curriculum Vitae"
+---
+
+**Laxman Bokati** &mdash; Postdoctoral Research Scholar, Arizona State University
+[laxman.bokati@asu.edu](mailto:laxman.bokati@asu.edu) · (915) 240-8129 · [Google Scholar](https://scholar.google.com/citations?user=-Hiu_xIAAAAJ&amp;hl=en) · [ORCID](https://orcid.org/0009-0002-5835-3397) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57209686016) · [LinkedIn](https://www.linkedin.com/in/laxman-bokati)
+
+A printable PDF version is available [here](assets/Laxman_Bokati_CV.pdf){target="_blank"}.
+
+## Education
+
+**Ph.D. in Computational Science** &mdash; The University of Texas at El Paso &mdash; 2019–2022 &mdash; GPA: 4.00/4.00
+*Dissertation:* "Decision Making Under Uncertainty With Special Emphasis On Geosciences And Education."
+
+**M.S. in Computational Science** &mdash; The University of Texas at El Paso &mdash; 2017–2019 &mdash; GPA: 4.00/4.00
+*Thesis:* "Decision Making Under Uncertainty With Applications To Geosciences And Finance."
+
+**B.Sc. in Electrical Engineering** &mdash; Institute of Engineering, Tribhuvan University, Kathmandu, Nepal &mdash; 2008–2012 &mdash; GPA: 3.66
+
+## Experience
+
+### Postdoctoral Research Scholar
+**Arizona State University**, Tempe, AZ &mdash; 2022–Present
+
+- Led the integration of diverse multi-decadal geospatial soil datasets, developing unification methods to support comprehensive soil analysis.
+- Developed and implemented a temporal-adjustment framework that produces present-day-equivalent values of Soil Organic Carbon (SOC), enhancing the accuracy of harmonized soil profile data.
+- Compiled and structured remotely sensed data from multiple sources for advanced geospatial AI/ML modeling.
+- Developed and applied AI/ML-driven models for soil health and carbon assimilation potential.
+- Created high-resolution continental-scale baseline and attainable SOC maps and developed downscaling techniques.
+- Led the Attainable-ET project, designing farm-scale evapotranspiration benchmarks using remote sensing, crop yield classification, and AI/ML models to optimize agricultural water use.
+- Modeled dynamic streamflow forecasting for Arizona streams, integrating conventional forecast models with AI-driven approaches to capture forest fires, extreme heat, and other rapid hydrologic drivers.
+- Partnered with researchers at Jackson State University to assess heatwave impacts and enhance climate resilience in highly populated U.S. cities.
+- Developed research proposals, secured project funding, and presented findings at AGU, ASA-CSSA-SSSA, EWRI, and CMWR.
+- Assisted with graduate courses in Remote Sensing and Remote Sensing for Water Resources.
+- Mentored graduate and undergraduate students on ML, data science, and geospatial modeling.
+
+### Teaching Assistant — Computational Science Program &amp; Department of Computer Science
+**The University of Texas at El Paso**, El Paso, TX &mdash; 2017–2022
+
+- Supported preparation, teaching, and grading for: Calculus I–III, Matrix Algebra, Introduction to Analysis, Numerical Analysis, Discrete Mathematics, Elementary Statistical Methods, Automata, Computability and Formal Languages, Multivariate Data Analysis, Theory of Computation.
+- Supported faculty in laboratory sessions and undergraduate research projects.
+- Tutored at the Math Resource Center for Students.
+
+### Project Engineer
+**Aastha Engineering Solution Pvt. Ltd.**, Kathmandu, Nepal &mdash; 2013–2016
+
+- Conducted feasibility studies and site identification for wind–solar hybrid projects (Alternative Energy Promotion Centre, Nepal).
+- Performed an extensive study on carbon credit potential in Nepalese industries (Ministry of Industry, Nepal).
+- Promoted eco-friendly technologies including the "Matribhumi Improved Cooking Stove" and "Low-Energy Solar Water Pump."
+- Managed design and implementation of "Aashrya" temporary shelters in earthquake-affected districts.
+- Prepared proposals, managed resources, and authored reports.
+
+## Selected publications
+
+- **Bokati L.**, Somenahally A.C., Kumar S., Perepi R., Sarkar R., Talchabhadel R., Robatjazi J. &mdash; "[Temporal adjustment approach for high-resolution continental-scale modeling of soil organic carbon](https://doi.org/10.1038/s41598-025-89503-1)" &mdash; *Scientific Reports*, 2025, Vol. 15, Art. 6483.
+- **Bokati L.**, Kumar S., Somenahally A.C. &mdash; "[Soil Carbon Modeling at Crossroads: Building Reliable Methods for Policy and Practice](https://doi.org/10.1111/ejss.70295)" &mdash; *European Journal of Soil Science*, 2026, Vol. 77, No. 2, Art. e70295.
+- Somenahally A.C., **Bokati L.**, Kumar S. &mdash; "[Estimating soil organic carbon deficits at the continental scale using legacy-data-driven dynamic baseline and attainable projections](https://doi.org/10.1016/j.geoderma.2025.117515)" &mdash; *Geoderma*, 2025, Vol. 462, Art. 117515.
+- Bhattarai S., **Bokati L.**, Sharma S., Talchabhadel R. &mdash; "[Understanding spatiotemporal variation of heatwave projections across US cities](https://www.nature.com/articles/s41598-025-95097-5)" &mdash; *Scientific Reports*, 2025, Vol. 15, Art. 10643.
+- Dahal K., Gupta A., **Bokati L.**, Kumar S. &mdash; "[Ensemble Streamflow Forecasting With Diverse Loss Functions](https://doi.org/10.1016/j.asoc.2026.115276)" &mdash; *Applied Soft Computing*, 2026, Vol. 198, Art. 115276.
+- Thai S., Somenahally A., Robatjazi J., **Bokati L.**, Talchabhadel R., Kumar S. &mdash; "[Mapping Soil pH Baselines, Trends, and Time-to-Critical Crop Risk across CONUS Using Harmonized Legacy Datasets: A Large-Scale Assessment](https://doi.org/10.1016/j.jenvman.2026.129508)" &mdash; *Journal of Environmental Management*, 2026, Vol. 404, Art. 129508.
+
+Full list with descriptions on the [Publications](publications.qmd) page.
+
+## Grants
+
+- **PI** &mdash; *Identify "Attainable-ET" Benchmarks for Arizona Agriculture.* Arizona Water Innovation Initiative, 2025.
+- **Co-PI** &mdash; *Dynamic Streamflow Forecasting for Arizona Streams.* Arizona Water Innovation Initiative, 2024.
+- **Travel Grant** &mdash; AGU Chapman Conference: Remote Sensing of the Water Cycle, Honolulu, HI, 2024.
+
+## Awards
+
+::: {.award-grid}
+<div class="award-card">
+<img class="cert-image" src="assets/img/awards/utep-academic-excellence-2022.jpg" alt="Certificate: Academic and Research Excellence, UTEP College of Science, 2022">
+<div class="cert-body">
+<div class="cert-title">Academic and Research Excellence</div>
+<div class="cert-venue">Precommencement Awards, College of Science, UTEP</div>
+<div class="cert-year">2022</div>
+</div>
+</div>
+<div class="award-card">
+<img class="cert-image" src="assets/img/awards/outstanding-paper-nafips-2022.jpg" alt="Certificate: Outstanding Paper Award, NAFIPS 2022">
+<div class="cert-body">
+<div class="cert-title">Outstanding Paper Award</div>
+<div class="cert-venue">NAFIPS 2022, Halifax, Nova Scotia, Canada &mdash; for <em>"How to elicit complex-valued fuzzy degrees"</em></div>
+<div class="cert-year">2022</div>
+</div>
+</div>
+<div class="award-card">
+<img class="cert-image" src="assets/img/awards/best-student-paper-nafips-2021.jpg" alt="Certificate: Best Student Paper Award, NAFIPS 2021">
+<div class="cert-body">
+<div class="cert-title">Best Student Paper Award &mdash; Interval Session</div>
+<div class="cert-venue">NAFIPS 2021 &mdash; for <em>"How Much For a Set: General Case of Decision Making Under Set-Valued Uncertainty"</em></div>
+<div class="cert-year">2021</div>
+</div>
+</div>
+:::
+
+## Selected presentations
+
+- *Identifying Attainable-ET Benchmarks to Guide Irrigation Water Optimization in Arizona Agriculture* &mdash; [2026 Watershed Management Conference](https://www.watershedmanagementconference.org/), 2026 (accepted).
+- *[Overlooked Biases in Machine-Learning Soil-Carbon Maps: Depth Autocorrelation, Circular Density Logic, and Validation Gaps](https://agu.confex.com/agu/agu25/meetingapp.cgi/Paper/1997622)* &mdash; AGU 2025, New Orleans, LA, Dec 2025.
+- *[Using Convolutional Neural Networks and Transfer Learning for Soil Organic Carbon and Plant Available Water Modeling in Data-Sparse Regions](https://alaska2025.eventscribe.net/fsPopup.asp?efp=SUlaTkJWTUEyNDE5NA&PresentationID=1583441&rnd=0.8146639&mode=presInfo)* &mdash; EWRI 2025, Anchorage, AK, May 2025.
+- *[Predicting Soil Organic Carbon and Essential Soil Parameters Using Remote Sensing: Implications on Regenerative Agriculture and Food Security](https://agu.confex.com/agu/24chapman1/meetingapp.cgi/Paper/1493275)* &mdash; AGU Chapman Conference, Honolulu, HI, Feb 2024.
+- *[Advancing Scalable Spatial and Temporal Predictions of Soil Organic Carbon](https://scisoc.confex.com/scisoc/2023am/meetingapp.cgi/Paper/151289)* &mdash; ASA-CSSA-SSSA International Annual Meeting, St. Louis, MO, Oct–Nov 2023.
+
+Full list of presentations is in the downloadable [PDF CV](assets/Laxman_Bokati_CV.pdf){target="_blank"}.
+
+## Skills
+
+- **Programming**: Python, R, MATLAB, C.
+- **AI/ML &amp; Deep Learning**: PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, CatBoost; LSTM, CNN, Temporal Fusion Transformer, transfer-learning architectures applied to soil, hydrology, and climate.
+- **Geospatial &amp; Remote Sensing**: Google Earth Engine, ArcGIS Pro, ENVI; GDAL, Rasterio, GeoPandas; continental-scale remote-sensing integration and downscaling.
+- **Workflow &amp; Reproducibility**: Git/GitHub, Conda/virtualenv, Docker, Jupyter/Google Colab, ASU Sol HPC cluster.
+- **Technical Writing**: Articles, proposals, reports, posters, presentations; LaTeX, MS Office.
+- **Languages**: English (professional), Hindi (professional), Nepali (native).

@@ -1,0 +1,69 @@
+---
+title: "Continental-scale soil organic carbon"
+subtitle: "Legacy-data harmonization, dynamic baseline, and attainable SOC for CONUS"
+page-layout: full
+---
+
+Soil organic carbon (SOC) is a cornerstone of soil health and one of the most discussed levers for climate mitigation. Open legacy SOC data are uneven in space *and* time, and most large-scale data-driven SOC modeling overlooks **temporal drift** &mdash; yet drift directly biases the baselines fed into carbon-incentive programs. Beyond a static map, what we ultimately need is a **dynamic, decision-relevant benchmark**: how much SOC a location *currently* stores, how much it *could* attainably store, and the **deficit** between the two.
+
+:::: {.grid}
+
+::: {.g-col-12 .g-col-lg-4}
+
+## Approach
+
+### 1. Temporal adjustment of legacy SOC observations
+
+Legacy soil profiles in CONUS span several decades of sampling; SOC at a given location drifts with climate and management, and ignoring that drift biases anything trained on the raw data. A **two-stage method** addresses this: proximity-based distance matrices group legacy observations into local neighborhoods, **spatially resolved temporal slopes** of SOC change are estimated from those neighborhoods (combining statistical and ML techniques), and every observation is then projected to a common reference year using its local slope. The resulting slopes are heterogeneous &mdash; positive in some areas, negative in others &mdash; reflecting divergent SOC trajectories across land-use types and climates.
+
+[Bokati et al., *Scientific Reports* 2025](https://doi.org/10.1038/s41598-025-89503-1)
+
+### 2. Dynamic baseline and attainable SOC
+
+Three quantities form the core of the framework:
+
+- **SOC<sub>cs</sub>** &mdash; **current stocks**, projected for 2024 with ensemble machine learning trained on the time-adjusted legacy observations.
+- **SOC<sub>at</sub>** &mdash; the **attainable steady-state stock**, taken as the maximum SOC value within a *spatially constrained similarity matrix* of projected SOC<sub>cs</sub> (matched by climate, soil order, land use, and management context). SOC<sub>at</sub> is intentionally dynamic: soil-loss processes continually shift the biophysical ceiling, and treating it as fixed misses where management actually has headroom.
+- **SOC<sub>def</sub>** &mdash; the location-specific **deficit** (SOC<sub>at</sub> &minus; SOC<sub>cs</sub>) &mdash; the unrealized sequestration capacity.
+
+CONUS-wide mean cropland SOC<sub>def</sub> is **3.46 kg C/m²**. The largest deficits cluster on Mollisols and Alfisols across the Midwest corn belt, though they are smaller than long-held assumptions &mdash; suggesting that decades of cropping have depleted not just SOC<sub>cs</sub> but the attainable ceiling itself. Degraded grasslands show a similar pattern, arguing for recalibration of sequestration targets to today's projected steady state.
+
+[Somenahally, Bokati, Kumar, *Geoderma* 2025](https://doi.org/10.1016/j.geoderma.2025.117515)
+
+### 3. Reliability diagnostics for soil-carbon mapping
+
+Standard soil-carbon mapping (SCM) practice tends to inflate reported accuracy through three systematic mechanisms:
+
+- **Profile-depth leakage** &mdash; splitting depth increments of the same profile between train and test sets.
+- **Circular bulk-density logic** &mdash; bulk density is used to compute SOC stocks, then reintroduced as a predictor in the model fit.
+- **Spatial-autocorrelation under random splits** &mdash; conventional CV produces optimistic skill; **spatial blocking** reveals much lower, realistic skill.
+
+The remedies &mdash; profile-level validation, spatially aware blocking, standardized BD and depth reporting, and alignment with policy-relevant depth intervals &mdash; are the prerequisites for SOC maps that hold up in policy and practice.
+
+[Bokati, Kumar, Somenahally, *Eur. J. Soil Sci.* 2026](https://doi.org/10.1111/ejss.70295)
+
+## Generated outputs
+
+- **Time-adjusted legacy SOC training dataset** for CONUS, with spatially resolved temporal slopes capturing the divergent SOC trajectories across regions and land-use types.
+- **250 m CONUS rasters** of SOC<sub>cs</sub>, SOC<sub>at</sub>, and SOC<sub>def</sub> spanning croplands, pasture, and forest.
+- **Methodological synthesis and empirical sensitivity analyses** showing how profile-depth leakage, bulk-density circularity, and spatial autocorrelation under random splits inflate reported SCM accuracy (e.g., R² ~0.8&ndash;0.9 dropping to ~0.4&ndash;0.5 once profile-level validation and spatial blocking are enforced).
+- **Reliability guidelines** for SCM: profile-level validation, spatially aware blocking, standardized BD/depth reporting, and alignment with GlobalSoilMap-style depth intervals.
+
+:::
+
+::: {.g-col-12 .g-col-lg-8 .sticky-map}
+
+### Interactive Atlas
+
+<iframe src="../assets/maps/soil-carbon-conus/index.html?v=7"
+        loading="lazy"
+        title="CONUS cropland SOC deficit atlas"></iframe>
+
+<div class="map-caption">
+Click any county to see its SOC<sub>cs</sub>, SOC<sub>at</sub>, and SOC<sub>def</sub> values; use the tabs to switch which layer is colored. Top 1 m, kg C/m².<br>
+<b>Aggregation: cropland only.</b> Each county value is the zonal mean over CDL-masked cropland pixels in the 250 m raster &mdash; counties with little or no cropland render gray. Aggregating over forest or grassland pixels would produce different patterns.
+</div>
+
+:::
+
+::::

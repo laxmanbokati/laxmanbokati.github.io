@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <title>Arizona AtET — county-level reduction potential</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <style>
+    :root {
+      --bg-base:#f0f7fb; --bg-panel:#ffffff; --bg-tint:#e1eef5;
+      --border:#cde0eb; --border-strong:#9fc3d6;
+      --text:#0f2a3a; --text-mut:#4a6a7c; --text-dim:#7894a4;
+      --accent:#0f5a7a; --carbon:#047857; --carbon-lo:#10b981;
+      --deficit:#d97706; --water:#1d4e6a;
+    }
+    *,*::before,*::after { box-sizing: border-box; }
+    html,body { margin:0; padding:0; height:100%; background:var(--bg-base);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      color:var(--text); font-size:13px; line-height:1.4; overflow:hidden; }
+    .wrap { display:flex; flex-direction:column; gap:10px;
+      height:100%; padding:10px; }
+
+    .toolbar { flex: 0 0 auto; display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap; }
+    .layer-tabs { display:flex; background:var(--bg-panel); border:1px solid var(--border);
+      border-radius:6px; padding:3px; gap:2px; }
+    .layer-btn { padding:5px 13px; font-size:12px; font-weight:600;
+      color:var(--text-mut); background:transparent; border:0; border-radius:4px;
+      cursor:pointer; font-family:inherit; transition:background .12s; }
+    .layer-btn:hover { background:var(--bg-tint); color:var(--text); }
+    .layer-btn.active { background:var(--accent); color:#fff; }
+    .layer-meta { font-size:11px; color:var(--text-mut); }
+    .layer-meta b { color:var(--water); font-weight:700; }
+
+    .content { flex: 1 1 auto; display:grid;
+      grid-template-columns: 1fr 300px; gap:10px; min-height: 360px; }
+    @media (max-width: 760px) {
+      .content { grid-template-columns: 1fr; grid-template-rows: 360px auto; }
+    }
+    .map-wrap { position:relative; }
+    #main-map { position:absolute; inset:0; border-radius:8px;
+      border:1px solid var(--border-strong); background:var(--bg-panel); }
+
+    .side { overflow-y:auto; display:flex; flex-direction:column; gap:10px;
+      padding-right:2px; }
+    .panel { background:var(--bg-panel); border:1px solid var(--border);
+      border-radius:8px; padding:10px 12px; }
+    .panel h4 { margin:0 0 7px 0; font-size:11px; letter-spacing:0.08em;
+      text-transform:uppercase; color:var(--accent); font-weight:700; }
+
+    .legend { display:flex; flex-direction:column; gap:4px; }
+    .legend .row { display:flex; align-items:center; gap:8px; font-size:11.5px;
+      color:var(--text-mut); }
+    .legend .sw { width:16px; height:12px; border-radius:3px;
+      border:1px solid var(--border-strong); flex:0 0 16px; }
+    .legend-foot { font-size:10.5px; color:var(--text-dim); margin-top:6px;
+      line-height:1.4; }
+    .ama-badge { margin-top:8px; padding:6px 8px; border-radius:5px;
+      background:#fef6e0; border:1px solid #f0dca0; color:#7a5710;
+      font-size:10.5px; line-height:1.35; }
+    .ama-badge b { color:#5a3f08; }
+
+    .county-card .name { font-weight:700; font-size:14px; color:var(--water); }
+    .county-card .state { font-size:11px; color:var(--text-mut);
+      letter-spacing:0.05em; margin-top:1px; }
+    .cc-row { display:flex; justify-content:space-between; align-items:baseline;
+      padding:4px 0; border-bottom:1px dashed var(--border); font-size:12px; }
+    .cc-row:last-child { border-bottom:none; }
+    .cc-row .k { color:var(--text-mut); }
+    .cc-row .v { font-weight:700; color:var(--water);
+      font-variant-numeric:tabular-nums; }
+    .cc-row .v .dim { color:var(--text-mut); font-weight:500; font-size:10.5px; }
+
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .kpi { background:var(--bg-tint); border-radius:6px; padding:6px 8px; }
+    .kpi-label { font-size:10px; color:var(--text-mut); letter-spacing:0.04em;
+      text-transform:uppercase; }
+    .kpi-value { font-size:13px; font-weight:700; color:var(--water);
+      margin-top:1px; font-variant-numeric:tabular-nums; }
+
+    .leaflet-popup-content-wrapper { border-radius:6px; }
+    .leaflet-popup-content { margin:8px 12px; font-size:12px; min-width:190px; }
+    .pname { font-weight:700; color:var(--water); }
+    .pstate { font-size:10.5px; color:var(--text-mut); margin-bottom:5px;
+      letter-spacing:0.04em; }
+    .prow { display:flex; justify-content:space-between; padding:2px 0; }
+    .prow .k { color:var(--text-mut); }
+    .prow .v { font-weight:700; color:var(--water);
+      font-variant-numeric:tabular-nums; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="toolbar">
+    <div class="layer-tabs" role="tablist" id="year-tabs"></div>
+    <div class="layer-meta" id="layer-meta"></div>
+  </div>
+
+  <div class="content">
+    <div class="map-wrap"><div id="main-map"></div></div>
+
+    <aside class="side">
+      <div class="panel">
+        <h4>Legend &middot; acre-feet / year</h4>
+        <div class="legend" id="legend"></div>
+        <div class="legend-foot">Higher value = larger AtET-gap reduction opportunity (the volume of consumptive use a county could attainably reduce).</div>
+        <div class="ama-badge">
+          <b>Scope:</b> statewide, all five paper crops (alfalfa, barley, corn, cotton, wheat). Counties shown gray have no AtET-modeled cropland. The paper's 301,600&ndash;462,570 acre-feet/year figure is the subset within Arizona's six Active Management Areas.
+        </div>
+      </div>
+
+      <div class="panel" id="selected-county">
+        <div class="county-card">
+          <div class="name">Click a county</div>
+          <div class="state">to see year-by-year reduction potential</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>Statewide totals</h4>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Counties modeled</div><div class="kpi-value" id="sm-n">&mdash;</div></div>
+          <div class="kpi"><div class="kpi-label">Year shown</div><div class="kpi-value" id="sm-year">&mdash;</div></div>
+          <div class="kpi"><div class="kpi-label">Total potential</div><div class="kpi-value" id="sm-total">&mdash;</div></div>
+          <div class="kpi"><div class="kpi-label">Crops</div><div class="kpi-value" id="sm-crops">5</div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+// Color ramp keyed to AtET-gap savings volume (acre-feet/year per county).
+const RAMP = [
+  { max:  20000, color:'#1a9850', label:'< 20 k'      },
+  { max:  50000, color:'#66bd63', label:'20 – 50 k'   },
+  { max: 100000, color:'#a6d96a', label:'50 – 100 k'  },
+  { max: 150000, color:'#fee08b', label:'100 – 150 k' },
+  { max: 200000, color:'#fdae61', label:'150 – 200 k' },
+  { max: 300000, color:'#f46d43', label:'200 – 300 k' },
+  { max: 1e12,   color:'#d73027', label:'> 300 k'     },
+];
+
+let activeYear = null;
+let mapInstance = null;
+let geoLayer = null;
+let selectedFeature = null;
+let dataSummary = null;
+
+function colorFor(v) {
+  if (v == null || !isFinite(v)) return '#dcd6c5';
+  for (const b of RAMP) if (v <= b.max) return b.color;
+  return RAMP[RAMP.length - 1].color;
+}
+function fmtAF(v) {
+  if (v == null || !isFinite(v)) return '—';
+  if (v >= 1000) return (v / 1000).toFixed(1) + ' k';
+  return v.toFixed(0);
+}
+function esc(s) { return String(s || '').replace(/[&<>"']/g, c => (
+  { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+function valueFor(f) { return f.properties['savings_acft_' + activeYear]; }
+function styleFeature(f) {
+  return { fillColor: colorFor(valueFor(f)),
+    fillOpacity: 0.85, color:'#0f5a7a', weight:0.35, opacity:0.6 };
+}
+
+function buildTabs(years) {
+  const wrap = document.getElementById('year-tabs');
+  wrap.innerHTML = '';
+  for (const y of years) {
+    const b = document.createElement('button');
+    b.className = 'layer-btn';
+    b.dataset.year = y;
+    b.textContent = y;
+    b.addEventListener('click', () => switchYear(y));
+    wrap.appendChild(b);
+  }
+}
+
+function paintLegend() {
+  const el = document.getElementById('legend'); el.innerHTML = '';
+  for (const b of RAMP) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<span class="sw" style="background:${b.color}"></span><span>${b.label}</span>`;
+    el.appendChild(row);
+  }
+}
+
+function paintMeta() {
+  document.getElementById('layer-meta').innerHTML = `Showing <b>AtET-gap reduction potential, ${activeYear}</b>`;
+  document.getElementById('sm-year').textContent = activeYear;
+  document.getElementById('sm-total').textContent = fmtAF(dataSummary.totals_acft[activeYear]) + ' AF';
+  document.getElementById('sm-n').textContent = dataSummary.n_with_data + ' / ' + dataSummary.n_counties;
+}
+
+function showCounty(p) {
+  const rows = (dataSummary.years || []).map(y => {
+    const v = p['savings_acft_' + y];
+    const isActive = y === activeYear;
+    return `<div class="cc-row" style="${isActive ? 'background:rgba(15,90,122,0.05);' : ''}">
+      <span class="k">${y}</span>
+      <span class="v">${fmtAF(v)} <span class="dim">AF</span></span>
+    </div>`;
+  }).join('');
+  document.getElementById('selected-county').innerHTML = `
+    <h4>Selected county</h4>
+    <div class="county-card">
+      <div class="name">${esc(p.name)} County</div>
+      <div class="state">${esc(p.state)} &middot; AtET-gap reduction potential by year</div>
+      <div style="margin-top:8px;">${rows}</div>
+    </div>`;
+}
+
+function popupHtml(p) {
+  const v = p['savings_acft_' + activeYear];
+  return `
+    <div class="pname">${esc(p.name)} County</div>
+    <div class="pstate">${activeYear} reduction potential</div>
+    <div class="prow"><span class="k">AtET gap</span><span class="v">${fmtAF(v)} acre-ft</span></div>`;
+}
+
+function buildMap(fc) {
+  mapInstance = L.map('main-map', { zoomControl: false, attributionControl: true,
+    minZoom: 5, maxZoom: 12 });
+  L.control.zoom({ position: 'topright' }).addTo(mapInstance);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap · © CartoDB · AtET: Bokati, Shah, Kumar (in review)',
+    subdomains: 'abcd', maxZoom: 12 }).addTo(mapInstance);
+
+  geoLayer = L.geoJSON(fc, {
+    style: styleFeature,
+    onEachFeature: (feat, lyr) => {
+      lyr.bindPopup(() => popupHtml(feat.properties), { maxWidth: 240, closeButton: false });
+      lyr.on({
+        mouseover: e => { e.target.setStyle({ weight: 1.4, color: '#0f2a3a', fillOpacity: 0.95 });
+                          e.target.bringToFront(); },
+        mouseout:  e => { if (selectedFeature !== e.target) geoLayer.resetStyle(e.target); },
+        click:     e => { if (selectedFeature) geoLayer.resetStyle(selectedFeature);
+                          selectedFeature = e.target;
+                          e.target.setStyle({ weight: 2, color: '#0f2a3a', fillOpacity: 0.98 });
+                          showCounty(feat.properties); },
+      });
+    },
+  }).addTo(mapInstance);
+
+  // Center on Arizona, framed to fill the map area.
+  mapInstance.setView([34.3, -111.8], 6);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 12, pane: 'shadowPane' }).addTo(mapInstance);
+
+  setTimeout(() => mapInstance.invalidateSize(), 0);
+  window.addEventListener('resize', () => mapInstance.invalidateSize());
+}
+
+function switchYear(year) {
+  if (year === activeYear) return;
+  activeYear = year;
+  document.querySelectorAll('.layer-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.year === year));
+  paintMeta();
+  if (geoLayer) {
+    geoLayer.setStyle(styleFeature);
+    if (selectedFeature) selectedFeature.setStyle({ weight: 2, color: '#0f2a3a', fillOpacity: 0.98 });
+  }
+}
+
+async function boot() {
+  paintLegend();
+  const fc = await fetch('az_counties_atet.geojson').then(r => r.json());
+  dataSummary = fc.summary;
+  buildTabs(dataSummary.years);
+  // Default to most recent year.
+  const defaultYear = dataSummary.years[dataSummary.years.length - 1];
+  activeYear = defaultYear;
+  document.querySelector('.layer-btn[data-year="' + defaultYear + '"]')?.classList.add('active');
+  paintMeta();
+
+  const ready = () => (typeof L !== 'undefined');
+  if (!ready()) await new Promise(res => {
+    const t = setInterval(() => { if (ready()) { clearInterval(t); res(); } }, 50);
+  });
+  buildMap(fc);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+</script>
+</body>
+</html>

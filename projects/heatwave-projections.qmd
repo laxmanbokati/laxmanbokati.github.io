@@ -1,0 +1,52 @@
+---
+title: "Heatwave projections across US cities"
+subtitle: "Daytime and nighttime heatwave indices under shared socioeconomic pathways"
+---
+
+## Motivation
+
+Heatwaves are among the deadliest meteorological hazards, with rising frequency and intensity across the United States &mdash; from an average of **two events per year in the 1960s to six per year in the 2010s**. Urban populations carry disproportionate risk because heat exposure compounds with infrastructure stress, intra-urban heat-island variability, and demographic vulnerability. Most prior work focuses on *daytime* heatwaves in *historical* periods; nighttime heatwaves and their projection under socioeconomic futures have received much less attention.
+
+![**A.** Geographic map of the 50 most populous US cities, grouped by region (Northeast, Southeast, Midwest, Southwest, West). City IDs (e.g. AZ(1)&nbsp;=&nbsp;Yuma, NV&nbsp;=&nbsp;Las&nbsp;Vegas, FL(1)&nbsp;=&nbsp;Miami) refer to the same labels used in panel B. **B.** Composite Heatwave Index for each city under the far-future (2065&ndash;2094) high-emissions (SSP5-8.5) scenario, shown across 17 retained CMIP6 climate models (rows). Bright-yellow columns mark the worst-affected cities &mdash; **southwestern stations (Yuma, Las&nbsp;Vegas, Phoenix) and southern stations (Miami)** consistently top the composite stress ranking across *every* climate model, the headline result of the paper.](../assets/img/heatwave_combined.jpg){fig-alt="Two-panel figure: A US map of 50 cities by region, paired with a heatmap of composite heatwave index per city across 17 CMIP6 models under SSP5-8.5 far-future, showing brightest stress for Arizona, Nevada, Texas, and Florida cities." width="100%"}
+
+## Approach
+
+### Cities, regions, and time windows
+
+- **Top 50 most populous US cities**, grouped into five regions (Northeast, Southeast, Midwest, Southwest, West).
+- **Baseline**: 1985&ndash;2014. **Near future**: 2025&ndash;2054. **Far future**: 2065&ndash;2094.
+- Heatwave defined as **3 or more consecutive days exceeding the 95th-percentile temperature threshold**, with thresholds derived from each city's baseline period and held constant for the future windows.
+
+### Daytime and nighttime, treated separately
+
+Two parallel datasets are built from CMIP6 outputs: daily maximum temperature (**tasmax**) for daytime heatwaves and daily minimum temperature (**tasmin**) for nighttime heatwaves. Nighttime extremes drive a distinct set of health and energy risks &mdash; particularly elevated mortality and air-conditioning demand &mdash; that conventional daytime-only studies miss.
+
+### Models, scenarios, and validation
+
+- **29 CMIP6 global climate models** initially screened; **17 retained** after ranking against ERA5 reanalysis on five heatwave indices (number, total duration, longest duration, mean temperature, highest temperature).
+- **SSP2-4.5** (moderate emissions) and **SSP5-8.5** (high emissions) for diverging climate futures.
+- **ERA5** (~11.13 km) provides the observational backbone for the baseline; comparisons against Meteostat ground-station data via R² quantify the urban-scale fidelity of the reanalysis.
+
+### Compound risk via population overlay
+
+**1 km gridded population projections (2020&ndash;2100)** under the five SSPs (Sustainability, Middle of the Road, Regional Rivalry, Inequality, Fossil-fueled Development) are overlaid on the projected heatwave fields, so vulnerability is computed against *future* demographics rather than today's.
+
+[Bhattarai, Bokati, Sharma, Talchabhadel &mdash; *Scientific Reports*, 2025, Vol. 15, Art. 10643](https://www.nature.com/articles/s41598-025-95097-5)
+
+## Key findings
+
+- Significant projected increases in heatwave **frequency, intensity, and duration** across all U.S. regions, with the most dramatic escalations under high-emission scenarios.
+- By the late twenty-first century, cities could experience **2&ndash;4&times; the baseline frequency and duration** of heatwave days annually.
+- In some regions, projected **night-time heatwave durations potentially cover more than half the year**.
+- Composite heatwave indices flag the most severe heat stresses in **southwestern cities (Las Vegas, Yuma) and southern cities (Miami)**, where climatic and demographic shifts compound.
+- The combined climate &times; demographic framing gives a nuanced read on urban vulnerability that climate-only or population-only studies miss.
+
+## Generated outputs
+
+- City-level heatwave indices (HWN, HWTD, HTLD, HWMT, HHT) for 50 US cities under baseline, near-future, and far-future windows for both SSP2-4.5 and SSP5-8.5.
+- Climate-model ranking for daytime and nighttime heatwave skill against ERA5.
+- Population-weighted exposure surfaces under five SSPs.
+
+## Status
+
+Published in *Scientific Reports* (2025).

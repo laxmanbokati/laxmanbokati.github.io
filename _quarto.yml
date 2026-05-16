@@ -1,0 +1,67 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "assets/**"
+
+website:
+  title: "Laxman Bokati"
+  description: "Postdoctoral Research Scholar working on AI/ML, remote sensing, and geospatial modeling for soil, water, carbon, and agricultural systems."
+  site-url: https://laxmanbokati.github.io
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+      - href: cv.qmd
+        text: CV
+      - href: publications.qmd
+        text: Publications
+      - href: projects/index.qmd
+        text: Projects
+    right:
+      - icon: mortarboard
+        href: https://scholar.google.com/citations?user=-Hiu_xIAAAAJ&hl=en
+        aria-label: Google Scholar
+      - icon: person-badge
+        href: https://orcid.org/0009-0002-5835-3397
+        aria-label: ORCID
+      - icon: bookmark-star
+        href: https://www.scopus.com/authid/detail.uri?authorId=57209686016
+        aria-label: Scopus
+      - icon: github
+        href: https://github.com/laxmanbokati7
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/laxman-bokati
+        aria-label: LinkedIn
+      - icon: envelope
+        href: mailto:laxman.bokati@asu.edu
+        aria-label: Email
+  page-footer:
+    border: false
+    left: |
+      &copy; 2026 Laxman Bokati &middot;
+      School of Sustainable Engineering and the Built Environment, ASU
+    right: |
+      [Email](mailto:laxman.bokati@asu.edu) &middot;
+      [Google Scholar](https://scholar.google.com/citations?user=-Hiu_xIAAAAJ&hl=en) &middot;
+      [GitHub](https://github.com/laxmanbokati7) &middot;
+      [LinkedIn](https://www.linkedin.com/in/laxman-bokati)
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+      dark:  [darkly, theme.scss]
+    css: styles.css
+    toc: false
+    link-external-newwindow: true
+    smooth-scroll: true
+    anchor-sections: true
+    grid:
+      sidebar-width: 0px
+      body-width: 1140px
+      margin-width: 0px
+      gutter-width: 1.5rem

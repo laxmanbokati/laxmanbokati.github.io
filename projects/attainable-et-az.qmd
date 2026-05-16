@@ -1,0 +1,82 @@
+---
+title: "Attainable evapotranspiration — Arizona"
+subtitle: "A peer-conditioned ET benchmark for field-scale water-use efficiency"
+page-layout: full
+---
+
+Irrigated agriculture consumes roughly **74% of Arizona's water withdrawals**. In a state operating under the 1980 Groundwater Management Act and shrinking Colorado River allocations, the field-scale potential for *structurally attainable* reductions in consumptive use has been largely unquantified. Satellite-derived ET products have made the observational side cheap and consistent &mdash; but translating those measurements into prescriptive, decision-relevant benchmarks is the open problem.
+
+:::: {.grid}
+
+::: {.g-col-12 .g-col-lg-4}
+
+## Approach
+
+### Repositioning ET from descriptive flux to prescriptive diagnostic
+
+**Attainable Evapotranspiration (AtET)** is a peer-conditioned benchmark that asks, for every field: *what is the ET observed among the most water-efficient yet productive peers under comparable biophysical conditions?* The gap between a field's actual ET and its AtET becomes a per-field diagnostic &mdash; a number a grower, irrigation district, or state agency can act on.
+
+### Inputs (all public, all open)
+
+- **OpenET** &mdash; satellite-derived ET ensemble.
+- **Sentinel-2** &mdash; NDVI time series for phenology and crop-vigor signals, pulled via Google Earth Engine.
+- **PRISM** &mdash; gridded climate covariates.
+- **NRCS SSURGO/STATSGO** &mdash; soil context.
+- **USDA NASS / CDL** &mdash; crop classification and county-level yield.
+
+### Peer-group construction
+
+For every target field a peer set is assembled using similarity in crop, soil, climate, and management context. AtET is derived from the **high-yielding, low-ET tail** of that peer distribution &mdash; explicitly conditioning on *productive* peers, not just thrifty ones. Choice of percentile and matching radius is reported alongside results so the diagnostic is auditable.
+
+### Robustness — the rank-invariance result
+
+Across alternative benchmark percentiles, peer-group constructions, and study years, the **spatial and crop-wise rank-ordering of AtET gaps is invariant**. That stability is the methodological argument that ET is more than a descriptive flux &mdash; it carries a reproducible agronomic signal that can be reframed as a diagnostic metric.
+
+[Bokati, Shah, Kumar &mdash; *Journal of Environmental Management*, in review (JEMA-D-26-11477)]{.pub-venue}
+
+## Key findings (Arizona, 2020–2024, five major crops)
+
+- **87.8%** of agricultural fields exhibit a non-zero AtET gap.
+- **Median AtET gap = 290.7 mm.**
+- Annual reduction potential of **301,600 to 462,570 acre-feet** across six of Arizona's Active Management Areas &mdash; comparable to the annual municipal demand of a mid-sized metropolitan area.
+
+## Full dashboard
+
+The county-level summary alongside is a starter view. The complete field-level dashboard &mdash; with crop filters, AMA aggregates, percentile sensitivity, and individual-field lookups &mdash; lives at:
+
+[**atet.waterdmd.info**](https://atet.waterdmd.info/){.btn .btn-primary target="_blank"}
+
+## Generated outputs
+
+- Field-level AtET and AtET-gap estimates for Arizona's irrigated fields across 2020&ndash;2024 and five major crops.
+- AMA-level aggregates of attainable reductions in consumptive use.
+- Open-source **dashboard** for field-level evaluation of conservation opportunities ([atet.waterdmd.info](https://atet.waterdmd.info/)).
+- A portable benchmarking workflow that can be applied to other irrigated regions using the same public inputs.
+
+## Funding
+
+- **Advanced Water Observatory and Decision Support System (AWODSS)**.
+- **Arizona Water Innovation Initiative (AWII)** &mdash; [azwaterinnovation.asu.edu](https://azwaterinnovation.asu.edu/). A multi-year partnership with the State of Arizona led by ASU's Julie Ann Wrigley Global Futures Laboratory.
+
+## Status
+
+Methods paper in review at *Journal of Environmental Management*.
+
+:::
+
+::: {.g-col-12 .g-col-lg-8 .sticky-map}
+
+### County-level reduction potential
+
+<iframe src="../assets/maps/attainable-et-az/index.html?v=2"
+        loading="lazy"
+        title="Arizona county-level AtET reduction potential"></iframe>
+
+<div class="map-caption">
+Choropleth of annual AtET-gap reduction potential by Arizona county, in acre-feet per year. Use the year tabs to scrub 2019&ndash;2024. Click any county to see the year-by-year time series.<br>
+<b>Scope:</b> the five paper crops (alfalfa, barley, corn, cotton, wheat) summed statewide. Counties shown gray have no AtET-modeled cropland. The paper's headline figure of 301,600&ndash;462,570 acre-feet/year is the subset of this total falling within Arizona's six Active Management Areas &mdash; the full dashboard at <a href="https://atet.waterdmd.info/">atet.waterdmd.info</a> reports the AMA breakdown and field-level details.
+</div>
+
+:::
+
+::::

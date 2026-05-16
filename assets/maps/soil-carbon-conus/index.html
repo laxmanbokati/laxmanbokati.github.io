@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <title>CONUS SOC Atlas — Current · Attainable · Deficit</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <style>
+    :root {
+      --bg-base:#f7f3eb; --bg-panel:#ffffff; --bg-tint:#f3ecd9;
+      --border:#e5dfd0; --border-strong:#c8bfa8;
+      --text:#2d2418; --text-mut:#6b5d49; --text-dim:#9c8e75;
+      --accent:#6b4423; --carbon:#047857; --carbon-lo:#10b981;
+      --deficit:#d97706; --soil-rich:#3e2723;
+    }
+    *,*::before,*::after { box-sizing: border-box; }
+    html,body { margin:0; padding:0; height:100%; background:var(--bg-base);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      color:var(--text); font-size:13px; line-height:1.4; overflow:hidden; }
+    .wrap { display:flex; flex-direction:column; gap:10px;
+      height:100%; padding:10px; }
+
+    /* Toolbar (tabs + meta) */
+    .toolbar { flex: 0 0 auto; display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap; }
+    .layer-tabs { display:flex; background:var(--bg-panel); border:1px solid var(--border);
+      border-radius:6px; padding:3px; gap:2px; }
+    .layer-btn { padding:5px 13px; font-size:12px; font-weight:600;
+      color:var(--text-mut); background:transparent; border:0; border-radius:4px;
+      cursor:pointer; font-family:inherit; transition:background .12s; }
+    .layer-btn:hover { background:var(--bg-tint); color:var(--text); }
+    .layer-btn.active { background:var(--accent); color:#fff; }
+    .layer-meta { font-size:11px; color:var(--text-mut); }
+    .layer-meta b { color:var(--soil-rich); font-weight:700; }
+
+    /* Map + side row */
+    .content { flex: 1 1 auto; display:grid;
+      grid-template-columns: 1fr 300px; gap:10px; min-height: 360px; }
+    @media (max-width: 760px) {
+      .content { grid-template-columns: 1fr; grid-template-rows: 360px auto; }
+    }
+    .map-wrap { position:relative; }
+    #main-map { position:absolute; inset:0; border-radius:8px;
+      border:1px solid var(--border-strong); background:var(--bg-panel); }
+
+    .side { overflow-y:auto; display:flex; flex-direction:column; gap:10px;
+      padding-right:2px; }
+    .panel { background:var(--bg-panel); border:1px solid var(--border);
+      border-radius:8px; padding:10px 12px; }
+    .panel h4 { margin:0 0 7px 0; font-size:11px; letter-spacing:0.08em;
+      text-transform:uppercase; color:var(--accent); font-weight:700; }
+
+    /* Legend */
+    .legend { display:flex; flex-direction:column; gap:4px; }
+    .legend .row { display:flex; align-items:center; gap:8px; font-size:11.5px;
+      color:var(--text-mut); }
+    .legend .sw { width:16px; height:12px; border-radius:3px;
+      border:1px solid var(--border-strong); flex:0 0 16px; }
+    .legend-foot { font-size:10.5px; color:var(--text-dim); margin-top:6px;
+      line-height:1.4; }
+    .cropland-badge { margin-top:8px; padding:6px 8px; border-radius:5px;
+      background:#fff4e0; border:1px solid #f0d8a0; color:#7a4f10;
+      font-size:10.5px; line-height:1.35; }
+    .cropland-badge b { color:#5a3a08; }
+
+    /* County card */
+    .county-card .name { font-weight:700; font-size:14px; color:var(--soil-rich); }
+    .county-card .state { font-size:11px; color:var(--text-mut);
+      letter-spacing:0.05em; margin-top:1px; }
+    .cc-row { display:flex; justify-content:space-between; align-items:baseline;
+      padding:4px 0; border-bottom:1px dashed var(--border); font-size:12px; }
+    .cc-row:last-child { border-bottom:none; }
+    .cc-row .k { color:var(--text-mut); }
+    .cc-row .v { font-weight:700; color:var(--soil-rich);
+      font-variant-numeric:tabular-nums; }
+    .cc-row .v .dim { color:var(--text-mut); font-weight:500; font-size:10.5px; }
+    .cc-bar { height:5px; background:var(--bg-tint); border-radius:3px;
+      overflow:hidden; margin-top:6px; }
+    .cc-bar .fill { height:100%; background:linear-gradient(90deg,var(--carbon),var(--carbon-lo)); }
+
+    /* Summary KPIs */
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .kpi { background:var(--bg-tint); border-radius:6px; padding:6px 8px; }
+    .kpi-label { font-size:10px; color:var(--text-mut); letter-spacing:0.04em;
+      text-transform:uppercase; }
+    .kpi-value { font-size:13px; font-weight:700; color:var(--soil-rich);
+      margin-top:1px; font-variant-numeric:tabular-nums; }
+
+    /* Leaflet popup */
+    .leaflet-popup-content-wrapper { border-radius:6px; }
+    .leaflet-popup-content { margin:8px 12px; font-size:12px; min-width:190px; }
+    .pname { font-weight:700; color:var(--soil-rich); }
+    .pstate { font-size:10.5px; color:var(--text-mut); margin-bottom:5px;
+      letter-spacing:0.04em; }
+    .prow { display:flex; justify-content:space-between; padding:2px 0; }
+    .prow .k { color:var(--text-mut); }
+    .prow .v { font-weight:700; color:var(--soil-rich);
+      font-variant-numeric:tabular-nums; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="toolbar">
+    <div class="layer-tabs" role="tablist">
+      <button class="layer-btn" data-layer="current" role="tab">Current SOC<sub>cs</sub></button>
+      <button class="layer-btn" data-layer="attainable" role="tab">Attainable SOC<sub>at</sub></button>
+      <button class="layer-btn active" data-layer="deficit" role="tab">Deficit SOC<sub>def</sub></button>
+    </div>
+    <div class="layer-meta" id="layer-meta"></div>
+  </div>
+
+  <div class="content">
+    <div class="map-wrap"><div id="main-map"></div></div>
+
+    <aside class="side">
+      <div class="panel">
+        <h4 id="legend-title">Legend</h4>
+        <div class="legend" id="legend"></div>
+        <div class="legend-foot" id="legend-foot">kg C/m² · top 1 m</div>
+        <div class="cropland-badge">
+          <b>Cropland aggregation only.</b> County values are zonal means
+          over CDL-masked cropland pixels &mdash; forest and grassland
+          pixels would shift these patterns.
+        </div>
+      </div>
+
+      <div class="panel" id="selected-county">
+        <div class="county-card">
+          <div class="name">Click any county</div>
+          <div class="state">to see current · attainable · deficit</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>CONUS cropland summary</h4>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Crop counties</div><div class="kpi-value" id="sm-n">&mdash;</div></div>
+          <div class="kpi"><div class="kpi-label">At attainable</div><div class="kpi-value" id="sm-pct">&mdash;</div></div>
+          <div class="kpi"><div class="kpi-label">Mean deficit</div><div class="kpi-value" id="sm-def">&mdash;</div></div>
+          <div class="kpi"><div class="kpi-label">Crop area</div><div class="kpi-value" id="sm-area">&mdash;</div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const LAYERS = {
+  current: {
+    field: 'soc_current',
+    title: 'Current SOC stocks (SOCcs)',
+    legendNote: 'High value = more stored soil carbon.',
+    ramp: [
+      { max:  5, color:'#d73027', label:'< 5'    },
+      { max: 10, color:'#fdae61', label:'5 – 10' },
+      { max: 15, color:'#fee08b', label:'10 – 15'},
+      { max: 20, color:'#a6d96a', label:'15 – 20'},
+      { max: 25, color:'#66bd63', label:'20 – 25'},
+      { max: 999,color:'#1a9850', label:'> 25'   },
+    ],
+  },
+  attainable: {
+    field: 'soc_attainable',
+    title: 'Attainable SOC ceiling (SOCat)',
+    legendNote: 'Higher = greater biophysical headroom.',
+    ramp: [
+      { max:  5, color:'#d73027', label:'< 5'    },
+      { max: 10, color:'#fdae61', label:'5 – 10' },
+      { max: 15, color:'#fee08b', label:'10 – 15'},
+      { max: 20, color:'#a6d96a', label:'15 – 20'},
+      { max: 25, color:'#66bd63', label:'20 – 25'},
+      { max: 999,color:'#1a9850', label:'> 25'   },
+    ],
+  },
+  deficit: {
+    field: 'soc_deficit',
+    title: 'SOC deficit (SOCat − SOCcs)',
+    legendNote: 'Higher = larger unrealized sequestration opportunity.',
+    ramp: [
+      { max:  2, color:'#1a9850', label:'< 2'    },
+      { max:  4, color:'#66bd63', label:'2 – 4'  },
+      { max:  6, color:'#a6d96a', label:'4 – 6'  },
+      { max:  8, color:'#fee08b', label:'6 – 8'  },
+      { max: 10, color:'#fdae61', label:'8 – 10' },
+      { max: 12, color:'#f46d43', label:'10 – 12'},
+      { max: 999,color:'#d73027', label:'> 12'   },
+    ],
+  },
+};
+
+let activeKey = 'deficit';
+let mapInstance = null;
+let geoLayer = null;
+let selectedFeature = null;
+
+function colorFor(v, key = activeKey) {
+  if (v == null || !isFinite(v)) return '#dcd6c5';
+  for (const b of LAYERS[key].ramp) if (v <= b.max) return b.color;
+  return LAYERS[key].ramp[LAYERS[key].ramp.length - 1].color;
+}
+function fmt(v, d = 2) { return (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(d); }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, c => (
+  { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+function styleFeature(f) {
+  return { fillColor: colorFor(f.properties[LAYERS[activeKey].field]),
+    fillOpacity: 0.85, color:'#5d3a1c', weight:0.3, opacity:0.6 };
+}
+
+function paintLegend() {
+  const lay = LAYERS[activeKey];
+  document.getElementById('legend-title').textContent = lay.title;
+  document.getElementById('legend-foot').textContent =
+    'kg C/m² · top 1 m. ' + lay.legendNote;
+  const el = document.getElementById('legend'); el.innerHTML = '';
+  for (const b of lay.ramp) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<span class="sw" style="background:${b.color}"></span><span>${b.label}</span>`;
+    el.appendChild(row);
+  }
+}
+
+function paintLayerMeta() {
+  const lay = LAYERS[activeKey];
+  document.getElementById('layer-meta').innerHTML = `Showing <b>${lay.title}</b>`;
+}
+
+function paintSummary(s) {
+  if (!s) return;
+  const pct = (s.mean_pct_of_attainable * 100).toFixed(1);
+  const nCrop = s.n_crop_counties ?? s.n_counties;
+  const areaKm2 = s.total_crop_area_km2 ?? s.total_area_km2;
+  document.getElementById('sm-n').textContent = nCrop.toLocaleString();
+  document.getElementById('sm-pct').textContent = pct + '%';
+  document.getElementById('sm-def').innerHTML =
+    `${fmt(s.mean_soc_deficit_kgCm2)} <span style="font-size:10.5px;color:var(--text-mut);">kg C/m²</span>`;
+  document.getElementById('sm-area').innerHTML =
+    `${(areaKm2 / 1e6).toFixed(2)} <span style="font-size:10.5px;color:var(--text-mut);">M km²</span>`;
+}
+
+function showCounty(p) {
+  const pct = p.pct_of_attainable != null ? p.pct_of_attainable * 100 : null;
+  const barW = pct != null ? Math.max(3, Math.min(100, pct)) : 0;
+  document.getElementById('selected-county').innerHTML = `
+    <h4>Selected county</h4>
+    <div class="county-card">
+      <div class="name">${esc(p.name)} County</div>
+      <div class="state">${esc(p.state)} · area ${fmt(p.area_km2, 0)} km²</div>
+      <div style="margin-top:8px;">
+        <div class="cc-row"><span class="k">Current SOC</span><span class="v">${fmt(p.soc_current)} <span class="dim">kg C/m²</span></span></div>
+        <div class="cc-row"><span class="k">Attainable</span><span class="v">${fmt(p.soc_attainable)} <span class="dim">kg C/m²</span></span></div>
+        <div class="cc-row"><span class="k">Deficit</span><span class="v" style="color:var(--deficit);">${fmt(p.soc_deficit)} <span class="dim">kg C/m²</span></span></div>
+        <div class="cc-row"><span class="k">% of attainable</span><span class="v" style="color:var(--carbon);">${pct == null ? '—' : pct.toFixed(1) + '%'}</span></div>
+        <div class="cc-bar"><div class="fill" style="width:${barW}%"></div></div>
+      </div>
+    </div>`;
+}
+
+function popupHtml(p) {
+  const pct = p.pct_of_attainable != null ? (p.pct_of_attainable * 100).toFixed(1) + '%' : '—';
+  return `
+    <div class="pname">${esc(p.name)} County</div>
+    <div class="pstate">${esc(p.state)}</div>
+    <div class="prow"><span class="k">Current</span><span class="v">${fmt(p.soc_current)}</span></div>
+    <div class="prow"><span class="k">Attainable</span><span class="v">${fmt(p.soc_attainable)}</span></div>
+    <div class="prow"><span class="k">Deficit</span><span class="v" style="color:var(--deficit);">${fmt(p.soc_deficit)}</span></div>
+    <div class="prow"><span class="k">% attained</span><span class="v" style="color:var(--carbon);">${pct}</span></div>`;
+}
+
+function buildMap(fc) {
+  mapInstance = L.map('main-map', { zoomControl: false, attributionControl: true,
+    minZoom: 3, maxZoom: 12 }).setView([38.5, -97.5], 4);
+  L.control.zoom({ position: 'topright' }).addTo(mapInstance);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap · © CartoDB · SOC: Bokati et al. (Geoderma 2025, Sci. Rep. 2025)',
+    subdomains: 'abcd', maxZoom: 12 }).addTo(mapInstance);
+
+  geoLayer = L.geoJSON(fc, {
+    style: styleFeature,
+    onEachFeature: (feat, lyr) => {
+      lyr.bindPopup(popupHtml(feat.properties), { maxWidth: 240, closeButton: false });
+      lyr.on({
+        mouseover: e => { e.target.setStyle({ weight: 1.4, color: '#3e2723', fillOpacity: 0.95 });
+                          e.target.bringToFront(); },
+        mouseout:  e => { if (selectedFeature !== e.target) geoLayer.resetStyle(e.target); },
+        click:     e => { if (selectedFeature) geoLayer.resetStyle(selectedFeature);
+                          selectedFeature = e.target;
+                          e.target.setStyle({ weight: 2, color: '#3e2723', fillOpacity: 0.98 });
+                          showCounty(feat.properties); },
+      });
+    },
+  }).addTo(mapInstance);
+
+  // Center on CONUS at an explicit zoom level so the map fills its rectangle.
+  mapInstance.setView([38.5, -94.5], 4);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 12, pane: 'shadowPane' }).addTo(mapInstance);
+
+  setTimeout(() => mapInstance.invalidateSize(), 0);
+  window.addEventListener('resize', () => mapInstance.invalidateSize());
+}
+
+function switchLayer(key) {
+  if (!LAYERS[key] || key === activeKey) return;
+  activeKey = key;
+  document.querySelectorAll('.layer-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.layer === key));
+  paintLegend();
+  paintLayerMeta();
+  if (geoLayer) {
+    geoLayer.setStyle(styleFeature);
+    if (selectedFeature) selectedFeature.setStyle({ weight: 2, color: '#3e2723', fillOpacity: 0.98 });
+  }
+}
+
+async function boot() {
+  document.querySelectorAll('.layer-btn').forEach(btn =>
+    btn.addEventListener('click', () => switchLayer(btn.dataset.layer)));
+  paintLegend();
+  paintLayerMeta();
+
+  const counties = await fetch('counties.geojson').then(r => r.json());
+  paintSummary(counties.summary);
+
+  const ready = () => (typeof L !== 'undefined');
+  if (!ready()) await new Promise(res => {
+    const t = setInterval(() => { if (ready()) { clearInterval(t); res(); } }, 50);
+  });
+  buildMap(counties);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+</script>
+</body>
+</html>
